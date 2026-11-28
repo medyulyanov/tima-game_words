@@ -1,0 +1,121 @@
+/* Базовые настройки */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, sans-serif; /* Детский шрифт */
+}
+
+body {
+    background-color: #e0f7fa; /* Светло-голубой фон */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Главный контейнер */
+.game-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    max-width: 90vw;
+}
+
+/* Картинка */
+.image-box img {
+    width: 100%;
+    max-width: 400px; /* На ПК будет 400px, на телефоне сожмется */
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid #ffb74d;
+}
+
+/* Клетки для букв */
+.word-slots {
+    display: flex;
+    gap: 15px;
+}
+
+.slot {
+    width: 70px;
+    height: 70px;
+    border: 3px dashed #90a4ae;
+    border-radius: 15px;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Буквы внизу (которые таскаем) */
+.letters-pool {
+    display: flex;
+    gap: 15px;
+}
+
+.letter-tile {
+    width: 70px;
+    height: 70px;
+    background-color: #ffca28; /* Желтый цвет */
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #5d4037;
+    cursor: grab; /* Показывает, что можно схватить */
+    box-shadow: 0 5px 0 #f57f17; /* Эффект 3D кнопки */
+    user-select: none; /* Чтобы текст не выделялся при перетаскивании */
+}
+
+.letter-tile:active {
+    cursor: grabbing;
+    transform: translateY(3px); /* Эффект нажатия */
+    box-shadow: 0 2px 0 #f57f17;
+}
+
+/* Кнопка проверки */
+.check-btn {
+    padding: 15px 40px;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: #66bb6a; /* Зеленая кнопка */
+    color: white;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #2e7d32;
+}
+
+.check-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #2e7d32;
+}
+/* Добавь это в конец файла style.css */
+.game-header {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end; /* Прижимаем вправо */
+    margin-bottom: -10px; /* Чуть подтягиваем контент вверх */
+}
+
+#score-board {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2e7d32; /* Темно-зеленый */
+    background-color: #e8f5e9;
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 2px solid #66bb6a;
+}
